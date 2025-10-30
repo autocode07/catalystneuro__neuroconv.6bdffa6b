@@ -927,15 +927,6 @@ def add_background_plane_segmentation(
     background_ids = segmentation_extractor.get_background_ids()
     if mask_type == "image":
         image_or_pixel_masks = segmentation_extractor.get_background_image_masks()
-    elif mask_type == "pixel" or mask_type == "voxel":
-        image_or_pixel_masks = segmentation_extractor.get_background_pixel_masks()
-    elif mask_type is None:
-        image_or_pixel_masks = None
-    else:
-        raise AssertionError(
-            "Keyword argument 'mask_type' must be one of either 'image', 'pixel', 'voxel', "
-            f"or None (to not write any masks)! Received '{mask_type}'."
-        )
     nwbfile = _add_plane_segmentation(
         background_or_roi_ids=background_ids,
         image_or_pixel_masks=image_or_pixel_masks,
