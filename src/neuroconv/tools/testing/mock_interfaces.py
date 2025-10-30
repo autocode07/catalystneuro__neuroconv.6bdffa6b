@@ -151,29 +151,25 @@ class MockRecordingInterface(BaseRecordingExtractorInterface):
 
 
 class MockImagingInterface(BaseImagingExtractorInterface):
-    def __init__(
-        self,
-        num_frames: int = 30,
-        num_rows: int = 10,
-        num_columns: int = 10,
-        sampling_frequency: float = 30,
-        dtype: str = "uint16",
-        verbose: bool = True,
-    ):
-        from roiextractors.testing import generate_dummy_imaging_extractor
 
+    def __init__(self, num_frames: int=30, num_rows: int=10, num_columns:
+        int=10, sampling_frequency: float=30, dtype: str='uint16', verbose:
+        bool=True):
+        """TODO: Implement this function"""
+        from spikeinterface.core.generate import generate_dummy_imaging_extractor
+        
         self.imaging_extractor = generate_dummy_imaging_extractor(
             num_frames=num_frames,
             num_rows=num_rows,
             num_columns=num_columns,
             sampling_frequency=sampling_frequency,
             dtype=dtype,
+            verbose=verbose
         )
 
-        self.verbose = verbose
-
-    def get_metadata(self) -> dict:
-        session_start_time = datetime.now().astimezone()
+    def get_metadata(self) ->dict:
+        """TODO: Implement this function"""
         metadata = super().get_metadata()
+        session_start_time = datetime.now().astimezone()
         metadata["NWBFile"]["session_start_time"] = session_start_time
         return metadata
