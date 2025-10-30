@@ -10,10 +10,9 @@ from ._configuration_models._zarr_backend import ZarrBackendConfiguration
 BACKEND_CONFIGURATIONS = dict(hdf5=HDF5BackendConfiguration, zarr=ZarrBackendConfiguration)
 
 
-def get_default_backend_configuration(
-    nwbfile: NWBFile, backend: Literal["hdf5", "zarr"]
-) -> Union[HDF5BackendConfiguration, ZarrBackendConfiguration]:
+def get_default_backend_configuration(nwbfile: NWBFile, backend: Literal[
+    'hdf5', 'zarr']) ->Union[HDF5BackendConfiguration, ZarrBackendConfiguration
+    ]:
     """Fill a default backend configuration to serve as a starting point for further customization."""
-
-    BackendConfigurationClass = BACKEND_CONFIGURATIONS[backend]
-    return BackendConfigurationClass.from_nwbfile(nwbfile=nwbfile)
+    configuration_class = BACKEND_CONFIGURATIONS[backend]
+    return configuration_class()
